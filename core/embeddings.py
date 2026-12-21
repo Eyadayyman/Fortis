@@ -103,6 +103,9 @@ def _encode(texts: List[str], model) -> List[List[float]]:
 def embed_texts(texts: List[str]) -> List[List[float]]:
     if _BACKEND == "hash-stub":
         return [_hash_vector(t) for t in texts]
+    if _BACKEND == "llama-cpp":
+        from .llama_embeddings import embed_texts_llama
+        return embed_texts_llama(texts)
 
     model = _get_model()
     try:
