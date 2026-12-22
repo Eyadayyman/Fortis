@@ -1,0 +1,42 @@
+\# Fortis test log
+
+
+
+\## Lab 2: findings checklist (1 = found, 0 = missed)
+
+Firewall:
+
+\- Open permit ip any any on WAN:
+
+\- Default credentials:
+
+\- Telnet enabled:
+
+\- Plain HTTP management:
+
+\- Weak VPN (DES/MD5, plaintext key):
+
+\- SNMP community "public":
+
+IAM:
+
+\- Wildcard Principal and Action:
+
+\- Denies users MFA setup:
+
+\- Can stop or delete CloudTrail:
+
+
+
+Score: 8 / 9 (recall 0.89)
+
+Missed: plain HTTP management (ip http server is in the file)
+
+Extra real finding: OSPF without authentication
+
+Errors: syslog\_server 0.0.0.0 misread as exposed management interface;
+
+control names look wrong (to verify); plaintext admin password not mentioned
+
+Answer length: 6 screens.
+
