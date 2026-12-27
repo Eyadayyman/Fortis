@@ -40,6 +40,8 @@ control names look wrong (to verify); plaintext admin password not mentioned
 
 Answer length: 6 screens.
 
+
+
 \## Lab 4: General mode (large-policy-document.txt, 9 chunks)
 
 Time: 4 min 29 s
@@ -49,4 +51,28 @@ False positive: said MFA not mandated (Critical #1). File sections 3.4 and 2.7 r
 Wrong control codes: PR.AC-5 (CSF 1.1 style), RC.RP used for incident response (to verify)
 
 Playbook gap: "playbook" not in file, so possibly a true gap
+
+
+
+False positive 2: said no IR policy, no external notification, no post-incident review.
+
+File Section 8 has all three (8.3 escalation, 8.5 external comms and 72-hour customer notice, 8.6 blameless review within 5 days).
+
+"No playbooks": possibly true, the word "playbook" is not in the file.
+
+Possible cause: retrieval missed Section 8 (to verify).
+
+False gaps so far: 2 of 5 checked (MFA, incident response).
+
+
+
+\## Lab 4: GRC mode (same question, same file)
+
+Time: \_\_ min \_\_ s
+
+Cites control IDs: 
+
+False gaps: 
+
+Compared with General:
 
