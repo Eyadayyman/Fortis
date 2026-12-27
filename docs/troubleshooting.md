@@ -36,3 +36,19 @@ The Windows Code Integrity log shows "Smart App Control Block Details": python.e
 
 I emailed the module leader. Reply: try a VM, and record the issues as part of the assignment.
 
+
+
+\## 6. Moved Fortis to WSL2 Ubuntu (27 Dec)
+
+The module leader advised trying a VM. I installed WSL2 (Ubuntu) and kept Smart App Control on in Windows.
+
+\- torch and llama\_cpp import in Ubuntu with no Application Control block, and torch can use the GPU.
+
+\- setup.sh installed the libraries on Python 3.14.4. The CUDA llama-cpp wheel failed with "No space left on device" even though 944 GB were free; the CPU wheel then worked. Cause unknown.
+
+\- setup.sh stops at the offline tests: the same 10 report-export tests fail on Linux, so this is a repo bug and not a Windows problem.
+
+\- The desktop window cannot open in WSL, so I run headless: python -m server.app --port 8757, then open http://127.0.0.1:8757 in the Windows browser.
+
+\- I copied the model file from Windows into \~/.local/share/Fortis/models to avoid downloading 2.7 GB again.
+
