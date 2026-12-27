@@ -40,3 +40,13 @@ control names look wrong (to verify); plaintext admin password not mentioned
 
 Answer length: 6 screens.
 
+\## Lab 4: General mode (large-policy-document.txt, 9 chunks)
+
+Time: 4 min 29 s
+
+False positive: said MFA not mandated (Critical #1). File sections 3.4 and 2.7 require it.
+
+Wrong control codes: PR.AC-5 (CSF 1.1 style), RC.RP used for incident response (to verify)
+
+Playbook gap: "playbook" not in file, so possibly a true gap
+
