@@ -1,6 +1,7 @@
 import uuid
 from typing import List, Dict, Optional
 
+from . import _compat  # noqa: F401
 import chromadb
 from chromadb.config import Settings as ChromaSettings
 
