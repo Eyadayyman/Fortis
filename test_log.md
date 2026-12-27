@@ -70,9 +70,31 @@ False gaps so far: 2 of 5 checked (MFA, incident response).
 
 Time: \_\_ min \_\_ s
 
-Cites control IDs: 
+Cites control IDs:
 
-False gaps: 
+False gaps:
 
 Compared with General:
+
+
+
+\## Lab 4: GRC mode (large-policy-document.txt)
+
+Environment: Ubuntu on WSL2, Qwen3.5 4B
+
+Time: 8 min 32 s (includes first model load, so not comparable with General mode at 4 min 29 s)
+
+Cites section numbers: yes (1.2, 1.5, 2.4, 6.1)
+
+MFA false gap: not repeated in GRC mode
+
+Repeated false gap: said there is no IR plan, roles, containment, communications or post-incident review. File Section 8 has all of these (8.3, 8.5, 8.6). Same false gap as General mode.
+
+Possible cause: retrieval does not return Section 8 (to verify)
+
+Control codes: IA.AC, IR.AC, IR.RS are not CSF categories; PR.PS is Platform Security (to verify on nist.gov). CIS "Control 12 Account Management" and "Control 13 Supply Chain" look wrong (to verify).
+
+Output cut off mid-sentence at the end.
+
+UI bug: control IDs such as PR.PS and IA.AC are rendered as web links (e.g. http://pr.ps/).
 
