@@ -4,7 +4,7 @@ from fastapi import APIRouter, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
-from .. import id_guard, rag, store
+from .. import id_guard, ioc, rag, store
 from .. import report_intent as ri
 from ..config import settings
 from ..condense import condense_query
@@ -62,6 +62,10 @@ async def chat_endpoint(req: ChatRequest):
     if req.history:
         for entry in req.history:
             entry["content"] = store.clean(entry.get("content", ""))
+    if ioc.is_command(req.message):
+        reply = ioc.from_engagement(req.engagement_id, req.message)
+        await _persist_turn(req.engagement_id, req.message, reply)
+        return {"reply": reply}
     fmt = ri.detect_report_request(req.message)
     if fmt:
         if ri.is_stub_backend():
@@ -96,6 +100,12 @@ async def chat_stream_endpoint(req: ChatRequest):
     if req.history:
         for entry in req.history:
             entry["content"] = store.clean(entry.get("content", ""))
+    if ioc.is_command(req.message):
+        reply = ioc.from_engagement(req.engagement_id, req.message)
+        await _persist_turn(req.engagement_id, req.message, reply)
+        async def ioc_generator():
+            yield reply
+        return StreamingResponse(ioc_generator(), media_type="text/plain")
     fmt = ri.detect_report_request(req.message)
     if fmt:
         if ri.is_stub_backend():
