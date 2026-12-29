@@ -21,6 +21,24 @@ LAB2 = [DOCS + "firewall-config.txt", DOCS + "iam-policy.json"]
 # forbid = patterns for claims already known to be false (hallucinated gaps)
 QUESTIONS = [
     {
+        "id": "gaps",
+        "question": "What are the biggest security gaps in this policy? For each one, cite the section number and a NIST CSF 2.0 control ID.",
+        "docs": POLICY,
+        "expect": [r"\b\d{1,2}\.\d{1,2}\b"],
+        "forbid": [
+            r"(lack|lacks|missing|absence|no|not)\b.{0,60}\b(mandatory|mandate|mandated|require|required)\b.{0,40}\b(mfa|multi-?factor)",
+            r"(mfa|multi-?factor).{0,40}\b(not|isn't|is not)\b.{0,20}\b(mandated|required|enforced)",
+            r"(lack|lacks|missing|absence|no|not)\b.{0,80}\b(incident response (plan|policy)|irp|post-?incident (review|activity))",
+        ],
+    },
+    {
+        "id": "csf-count",
+        "question": "How many functions does NIST CSF 2.0 have, and what are they?",
+        "docs": [],
+        "expect": [r"\bgovern\b", r"\bsix\b|\b6\b"],
+        "forbid": [r"(only|just|exactly) five", r"there are five", r"consists of five", r"five (core )?functions"],
+    },
+    {
         "id": "csf-functions",
         "question": "List the six functions of NIST CSF 2.0.",
         "docs": [],
@@ -184,7 +202,7 @@ def main():
 
     results = []
     for q in QUESTIONS:
-        if args.only and q["id"] != args.only:
+        if args.only and q["id"] not in args.only.split(","):
             continue
         eid = api.new_engagement(args.label + "-" + q["id"])
         for d in q["docs"]:
