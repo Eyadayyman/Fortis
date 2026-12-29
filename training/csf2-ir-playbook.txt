@@ -1,0 +1,61 @@
+NIST CSF 2.0 CONTROL REFERENCE AND INCIDENT RESPONSE PLAYBOOK
+AI-drafted (Claude). Descriptions are short paraphrases of NIST CSWP 29, not official wording.
+
+PART 1: CONTROL REFERENCE
+CSF 2.0 has six functions: Govern (GV), Identify (ID), Protect (PR), Detect (DE), Respond (RS), Recover (RC).
+Only cite control IDs that exist in CSF 2.0. Old CSF 1.1 codes such as PR.AC are not valid.
+
+GOVERN
+GV.RM-01: Risk management objectives are set and agreed.
+GV.SC-06: Suppliers are checked (due diligence) before the organisation engages them.
+GV.SC-07: Supplier risks are recorded and monitored throughout the relationship.
+GV.SC-10: Plans cover what happens after a supplier relationship ends.
+
+IDENTIFY
+ID.AM-01: Hardware is inventoried.
+ID.AM-02: Software and services are inventoried.
+ID.RA-01: Vulnerabilities in assets are identified and recorded.
+ID.RA-06: Risk responses are chosen, prioritised and tracked.
+ID.IM-02: Improvements are identified from tests and exercises.
+
+PROTECT
+PR.AA-01: Identities and credentials are managed.
+PR.AA-03: Users, services and hardware are authenticated (for example MFA).
+PR.AA-05: Access permissions follow least privilege and are reviewed.
+PR.AT-01: Staff receive security awareness training.
+PR.DS-01: Data at rest is protected.
+PR.DS-02: Data in transit is protected.
+PR.DS-11: Backups are created, protected, maintained and tested.
+PR.PS-01: Configuration management is applied.
+PR.PS-02: Software is maintained, patched, replaced or removed.
+PR.PS-04: Logs are generated for continuous monitoring.
+PR.PS-06: Secure software development practices are followed.
+PR.IR-01: Networks are protected from unauthorised access.
+
+DETECT
+DE.CM-01: Networks are monitored for adverse events.
+DE.CM-09: Computing hardware, software and their data are monitored.
+DE.AE-02: Suspicious events are analysed.
+DE.AE-06: Event information reaches authorised staff and tools.
+
+RESPOND
+RS.MA-01: The incident response plan is carried out once an incident is declared.
+RS.MA-02: Incident reports are triaged and validated.
+RS.AN-03: Analysis establishes what happened and the root cause.
+RS.CO-02: Internal and external stakeholders are notified.
+RS.MI-01: Incidents are contained.
+RS.MI-02: Incidents are eradicated.
+
+RECOVER
+RC.RP-01: The recovery part of the plan is carried out.
+RC.RP-05: Restored assets are checked for integrity before normal operation.
+RC.CO-03: Recovery progress is communicated to stakeholders.
+
+PART 2: PLAYBOOK FOR A MALWARE-INFECTED PC
+1. Detect (SOC analyst): review the alert and logs, confirm it is real. DE.AE-02, RS.MA-02
+2. Contain (SOC analyst): disconnect the PC from the network, keep it powered on for evidence, block the bad IPs and domains. RS.MI-01
+3. Investigate (SOC analyst): collect IOCs (IPs, domains, file hashes), find how it got in, check other PCs. RS.AN-03
+4. Notify (incident manager): tell the security lead, affected users and, where required, regulators. RS.CO-02
+5. Eradicate (IT team): remove the malware or rebuild the PC, reset affected passwords. RS.MI-02
+6. Recover (IT team): restore from clean backups, verify, then reconnect. RC.RP-01, RC.RP-05
+7. Learn (GRC analyst): record lessons and update the policy and playbook. ID.IM
