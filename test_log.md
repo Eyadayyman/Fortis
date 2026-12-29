@@ -98,3 +98,15 @@ Output cut off mid-sentence at the end.
 
 UI bug: control IDs such as PR.PS and IA.AC are rendered as web links (e.g. http://pr.ps/).
 
+
+
+\## ID check replay (3 "before" replies)
+
+16 fake IDs: 12 replaced (2 were format fixes), 4 removed.
+
+Of 10 model replacements, by hand: 6 fit, 1 partly, 3 wrong.
+
+Lesson: a real ID is not always the right ID.
+
+Dataset has no physical access control (PR.AA-06), which may explain one wrong pick.
+
